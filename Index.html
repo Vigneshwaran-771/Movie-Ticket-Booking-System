@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+        
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Movie Ticket Booking</h1>
+            <p class="subtitle">Select a movie to see available seats and book your tickets!</p>
+        </header>
+        
+        <div class="booking-section">
+            <div class="movie-selector">
+                <h2>🎥 Select Movie</h2>
+                <div class="movie-grid" id="movieGrid"></div>
+            </div>
+            
+            <div class="seat-selector">
+                <h2>💺 Select Seats</h2>
+                <div id="seatSelectorContent">
+                    <div class="no-selection" id="noSelectionMessage">
+                        <div style="font-size: 4em; margin-bottom: 20px;">🎬</div>
+                        <h3>Select a Movie First</h3>
+                        <p>Choose a movie from the left to see available seats</p>
+                    </div>
+                    <div id="seatSelectionArea" style="display: none;">
+                        <div class="screen">SCREEN</div>
+                        <div class="seat-map" id="seatMap"></div>
+                        <div class="seat-info">
+                            <div class="legend"><div class="legend-box" style="background:#4CAF50"></div> Available</div>
+                            <div class="legend"><div class="legend-box" style="background:#ffd700"></div> Selected</div>
+                            <div class="legend"><div class="legend-box" style="background:#f44336"></div> Booked</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="summary">
+            <h2>📋 Booking Summary</h2>
+            <div class="summary-item" id="selectedMovie">Movie: <span style="color:#ffd700">None selected</span></div>
+            <div class="summary-item" id="selectedSeats">Seats: <span style="color:#ffd700">None selected</span></div>
+            <div class="summary-item" id="totalPrice">Price per ticket: <span style="color:#4CAF50">$0</span></div>
+            <div class="total" id="finalTotal">Total: $0.00</div>
+            <button id="bookBtn" onclick="confirmBooking()" disabled>🎟️ Book Now</button>
+            <div class="confirmation" id="confirmation">
+                <h3>✅ Booking Confirmed!</h3>
+                <p id="confirmationDetails"></p>
+                <button onclick="resetBooking()" style="background:#2196F3; margin-top:10px;">🔄 Book More Tickets</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
